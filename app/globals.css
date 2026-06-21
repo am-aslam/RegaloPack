@@ -3,31 +3,91 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --navy: #0E1C3D;
+  --gold: #C9A96E;
+  --cream: #F5F3EF;
+  --rose: #CA9A8E;
+  --taupe: #696158;
+  --bg: #F9F8F6;
+  --bg-alt: #FFFFFF;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: var(--navy);
+  background-color: var(--bg);
+  overflow-x: hidden;
+  font-family: var(--font-stix), Georgia, serif;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+}
+
+/* Custom left-border to underline transition for luxury CTAs */
+.editorial-cta {
+  position: relative;
+  padding-left: 16px;
+  color: var(--navy);
+  font-family: var(--font-stix), serif;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  transition: padding-left 0.4s ease, color 0.4s ease;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.editorial-cta::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--gold);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-cta:hover {
+  padding-left: 0;
+  color: var(--gold);
+}
+
+.editorial-cta:hover::before {
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+}
+
+/* Floating labels patterns in off-white */
+.floating-label-input:focus ~ label,
+.floating-label-input:not(:placeholder-shown) ~ label {
+  transform: translateY(-20px) scale(0.85);
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
   }
 }
